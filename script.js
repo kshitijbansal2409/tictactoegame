@@ -1,4 +1,5 @@
 console.log("Welcome to Tic Tac Toe")
+let audioturn = new Audio("ting.mp3")
 let turn = "X"
 let gameover = false;
 const changeturn = () => {
@@ -33,6 +34,7 @@ Array.from(boxes).forEach(element => {
         if (boxtext.innerText === '') {
             boxtext.innerText = turn;
             turn = changeturn()
+            audioturn.play();
             checkwin()
             if (!gameover){
                 document.getElementsByClassName("info")[0].innerText = "Turn For " + turn;
